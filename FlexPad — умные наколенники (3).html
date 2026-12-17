@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlexPad — умные наколенники</title>
+<meta name="claude:search" content="Интернет-магазин умных наколенников FlexPad: двенадцать моделей для бега, лыж, командных игр, велоспорта, тренировок и повседневной носки. 3D-просмотр, выбор любого цвета, корзина с промокодом, профиль с аватаркой, избранным и заказами, страницы о технологиях и доставке.">
+<meta name="description" content="FlexPad — умные наколенники с датчиками нагрузки. Двенадцать моделей, выбор цвета, доставка по России.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3f8;--surf:#fff;--ink:#0e0b1f;--mute:#5d5a74;--acc:#6c4bff;--line:#dedbea;--lime:#c8ff2e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0b1f;--surf:#171330;--ink:#f0eefb;--mute:#a09cbd;--acc:#8d74ff;--line:#2b2650}}
+:root[data-theme="dark"]{--bg:#0e0b1f;--surf:#171330;--ink:#f0eefb;--mute:#a09cbd;--acc:#8d74ff;--line:#2b2650}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Onest,system-ui,sans-serif}
+h1,h2,h3,.dsp{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.14}
+h1{font-size:clamp(30px,5vw,54px)}h2{font-size:clamp(22px,3.2vw,32px);margin-bottom:22px}h3{font-size:16px}
+a{color:inherit}p{margin:0}.mut{color:var(--mute)}.lead{color:inherit;opacity:.78;margin:16px 0 20px;max-width:50ch}
+.w{max-width:1200px;margin:0 auto;padding:0 5vw}.sec{padding:40px 0}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 5vw 10px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.logo{font:700 20px Unbounded,sans-serif;text-decoration:none;margin-right:auto}
+.nv{display:flex;gap:2px;overflow-x:auto}
+header a.n{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;text-decoration:none;font-size:15px;color:var(--mute);white-space:nowrap}
+header a.n.on{background:var(--ink);color:var(--bg)}
+#cartN{background:var(--acc);color:#fff;border-radius:99px;font-size:12px;padding:0 7px}
+.av{display:inline-grid;place-items:center;border-radius:50%;object-fit:cover;flex:none;background:var(--acc)}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 16px Onest,sans-serif;padding:14px 22px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.l{background:var(--lime);color:#0e0b1f}.btn.w{width:100%}.btn:active{transform:scale(.98)}
+.ghost{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:12px;padding:12px 18px;font:600 15px Onest,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.ghost.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.band{background:#0e0b1f;color:#f0eefb;background-image:radial-gradient(60% 80% at 85% 15%,rgba(108,75,255,.5),transparent 60%),radial-gradient(40% 50% at 5% 95%,rgba(200,255,46,.14),transparent 60%)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding-top:48px;padding-bottom:48px}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 14px;font-size:14px;margin-bottom:16px}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.viewer{position:relative;aspect-ratio:1;width:100%;max-height:600px;background:var(--surf);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.band .viewer{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15)}
+.viewer canvas{display:block;cursor:grab;touch-action:pan-y}.hint{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--mute);pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px Onest,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true],.sz button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.band .chips button{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.2)}
+.band .chips button[aria-pressed=true]{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+#hn{margin:14px 0 22px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:28px 5vw}.stats b{display:block;font:700 26px Unbounded,sans-serif}.stats span{color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.tile{display:block;text-decoration:none;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.tile img{width:100%;aspect-ratio:1;border-radius:12px}.tile b{display:block;margin-top:6px}.tile:hover{border-color:var(--acc)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.fc{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:22px}.fc h3{margin-bottom:8px}.fc p{color:var(--mute)}
+.fc i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--acc);color:#fff;font:700 15px Unbounded,sans-serif;font-style:normal;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:1}.ci{padding:2px 16px 16px;display:grid;gap:4px}.ci a{text-decoration:none}
+.tag{font-size:13px;color:var(--acc);font-weight:600}.pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}.pr b{font:700 17px Unbounded,sans-serif}.pr span{font-size:13px}
+.fav{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--mute);font-size:18px;cursor:pointer}
+.fav.on{color:#e8334a;border-color:#e8334a}
+.tb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+select,input[type=text],input[type=email],input[type=password],input[type=tel],input[type=search]{font:400 16px Onest,sans-serif;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:12px;padding:11px 14px;width:100%}
+select{width:auto}
+.back{display:inline-block;margin:24px 0 16px;color:var(--mute);text-decoration:none}
+.pv{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+.price{font:700 32px Unbounded,sans-serif;margin:6px 0 10px}.lab{font-weight:600;font-size:14px;margin:16px 0 8px}
+.pal{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=color]{width:52px;height:44px;padding:2px;border:1px solid var(--line);border-radius:12px;background:var(--surf);cursor:pointer}
+.pre{width:34px;height:34px;border-radius:50%;border:2px solid var(--surf);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sz{display:flex;gap:8px}.sz button{width:54px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:600 15px Onest,sans-serif;cursor:pointer}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:14px}
+.tw{overflow-x:auto}ul.k{padding-left:20px;margin:12px 0 0}ul.k li{margin-bottom:6px}
+.tabs{margin:36px 0 16px}#tabc{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:22px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:600;cursor:pointer}details p{color:var(--mute);margin-top:10px;max-width:70ch}
+.crow{display:grid;grid-template-columns:72px 1fr auto auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.crow img{width:72px;height:72px;border-radius:12px;background:var(--surf)}.ci2{display:grid;font-size:14px}.ci2 b{font-size:16px}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:4px;border:1px solid var(--line)}
+.q{display:flex;align-items:center;gap:10px}.q button,.x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:17px;cursor:pointer}
+.cg{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px}
+.sr{display:flex;justify-content:space-between}.tot{display:flex;justify-content:space-between;font:700 19px Unbounded,sans-serif;margin-top:4px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}.err{color:#d12a3f;font-size:14px;min-height:20px}
+.own{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#0e0b1f;font:600 13px Onest,sans-serif;padding:4px 10px 4px 6px;border-radius:99px;margin:6px 0 2px;opacity:1}.own i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#0e0b1f;color:var(--lime);font-style:normal;font-size:12px;line-height:1}.sm{padding:36px 0}.pf{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.pf p{opacity:.75}
+.st2{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px}.st2 b{font:700 18px Unbounded,sans-serif;margin-right:4px}
+.eg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:420px;margin-bottom:14px}
+.eb{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:var(--surf);font-size:24px;cursor:pointer}
+ol.o{list-style:none;padding:0;margin:0;display:grid;gap:12px}ol.o li{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.empty{background:var(--surf);border:1px dashed var(--line);border-radius:20px;padding:28px;text-align:center}.empty p{margin-bottom:14px}
+.ft{background:#0e0b1f;color:#c9c5e0;padding:40px 0 24px;margin-top:40px}.ft .g3{margin-bottom:24px}.ft h3{color:#fff;margin-bottom:10px;font-size:15px}.ft a{display:block;text-decoration:none;padding:3px 0}.ft small{color:#8d89a8}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140px);background:var(--lime);color:#0e0b1f;padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:10;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:820px){.hero,.pv,.cg,.g3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.crow{grid-template-columns:60px 1fr auto}.crow img{width:60px;height:60px}.lp{grid-column:2}.nv{width:100%;order:3}.eg{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#home">FlexPad</a>
+<nav class="nv"><a class="n" href="#catalog" data-r="catalog">Каталог</a><a class="n" href="#tech" data-r="tech">Технологии</a><a class="n" href="#info" data-r="info">Доставка</a><a class="n" href="#cart" data-r="cart">Корзина<span id="cartN">0</span></a><a class="n" href="#profile" data-r="profile" id="prof">Войти</a></nav></header>
+<main id="app"></main>
+<footer class="ft"><div class="w"><div class="g3"><div><h3>FlexPad</h3><p>Умные наколенники для бега, лыж, игр, велоспорта и повседневной жизни.</p></div><div><h3>Магазин</h3><a href="#catalog">Каталог</a><a href="#tech">Технологии</a><a href="#info">Доставка и возврат</a></div><div><h3>Аккаунт</h3><a href="#profile">Профиль и избранное</a><a href="#cart">Корзина</a></div></div><small>Витрина-демо. Цены и характеристики примерные. Оплата не подключена.</small></div></footer>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+(function(){
+var $=function(s){return document.querySelector(s)},app=$('#app');
+var rub=function(n){return n.toLocaleString('ru-RU')+' ₽'};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var hx=function(s){return /^#[0-9a-f]{6}$/i.test(s)?s:'#888888'};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var isOw=function(e){return e==='stendof4ick@gmail.cm'||e==='stendof4ick@gmail.com'},cart=ld('fp_cart',[]),fav=ld('fp_fav',[]),users=ld('fp_users',{}),sess=ld('fp_s',null),sel={},keep=false,filt='Все',sort='',mode='in',tm;
+function say(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2600)}
+function user(){return sess&&users[sess]?{email:sess,name:users[sess].name}:null}
+
+var M=[
+{id:'pro',name:'FlexPad Pro',cat:'Универсальные',price:15999,short:'Для тренировок и игр в любом спорте.',desc:'Главная модель линейки: жёсткая чашка, гелевый амортизатор и боковые шарниры. Подходит для зала, бега и игровых видов спорта.',L:1.9,cap:.95,cs:1,gel:.1,hinge:1,bands:[-1.25,1.25],pat:[],wings:0,sh:'#4a5651',ac:'#ff5a36',w:'420 г',prot:'Высокая',bat:'7 дней'},
+{id:'sprint',name:'FlexPad Sprint',cat:'Бег',price:11999,short:'Лёгкие, не мешают шагу.',desc:'Короткий рукав и небольшая чашка. Следит за темпом и нагрузкой на колено и подсказывает, когда сбавить.',L:1.5,cap:.7,cs:.8,gel:.07,hinge:0,bands:[1],pat:[],wings:0,sh:'#1f5fff',ac:'#0d1b2e',w:'260 г',prot:'Средняя',bat:'10 дней'},
+{id:'alpine',name:'FlexPad Alpine',cat:'Горные лыжи',price:18999,short:'Усиленная защита для склона.',desc:'Длинный рукав, большая чашка и накладки на голень. Считает удары и перегрузки на спуске.',L:2.3,cap:1.1,cs:1.1,gel:.12,hinge:1,bands:[-1.6,1.6],pat:[[-1.45,.9],[1.45,.9]],wings:0,sh:'#f2f4f8',ac:'#1f5fff',w:'640 г',prot:'Максимальная',bat:'5 дней'},
+{id:'court',name:'FlexPad Court',cat:'Командные игры',price:13999,short:'Мягкая посадка при прыжках.',desc:'Толстый гелевый амортизатор по краю чашки смягчает приземления. Считает прыжки и показывает, когда коленям пора отдохнуть.',L:1.8,cap:.8,cs:.9,gel:.17,hinge:0,bands:[-1.2,1.2],pat:[],wings:0,sh:'#ff5a36',ac:'#0d1b2e',w:'380 г',prot:'Высокая',bat:'7 дней'},
+{id:'trail',name:'FlexPad Trail',cat:'Велоспорт',price:16999,short:'Боковые щитки для эндуро и даунхилла.',desc:'Чашка с боковыми крыльями, накладки на голень и усиленные шарниры. Фиксирует удары на трассе.',L:2,cap:1,cs:1.05,gel:.1,hinge:1,bands:[-1.35,1.35],pat:[[-1.45,.8],[1.45,.8]],wings:1,sh:'#2e3a35',ac:'#c6ff3d',w:'560 г',prot:'Максимальная',bat:'6 дней'},
+{id:'lite',name:'FlexPad Lite',cat:'Повседневные',price:8999,short:'Мягкая поддержка и учёт шагов.',desc:'Без жёсткой чашки: мягкая накладка на колено и датчик. Для прогулок, работы по дому и лёгких тренировок.',L:1.6,cap:0,cs:1,gel:0,hinge:0,bands:[-.9,.9],pat:[[0,1.5]],wings:0,sh:'#9fb0c8',ac:'#14213a',w:'190 г',prot:'Лёгкая',bat:'14 дней'},
+{id:'titan',name:'FlexPad Titan',cat:'Универсальные',price:17999,short:'Для тяжёлых тренировок и силовых упражнений.',desc:'Усиленная чашка, накладки на бедро и голень и жёсткие шарниры. Держит нагрузку в приседах, выпадах и работе с весом.',L:2,cap:1.05,cs:1.1,gel:.13,hinge:1,bands:[-1.45,1.45],pat:[[-1.3,.7],[1.3,.7]],wings:0,sh:'#2b2f3a',ac:'#ffd23f',w:'590 г',prot:'Максимальная',bat:'6 дней'},
+{id:'marathon',name:'FlexPad Marathon',cat:'Бег',price:12999,short:'Для длинных дистанций.',desc:'Вытянутый рукав без лишней жёсткости и мягкая чашка. Считает шаги, ритм и перегрузку колена на длинных забегах.',L:1.7,cap:.6,cs:.7,gel:.05,hinge:0,bands:[-1.1],pat:[],wings:0,sh:'#ff4d6d',ac:'#14213a',w:'230 г',prot:'Средняя',bat:'12 дней'},
+{id:'glacier',name:'FlexPad Glacier',cat:'Горные лыжи',price:19999,short:'Для фрирайда и трассы.',desc:'Усиленная чашка с боковыми крыльями, накладки на голень и бедро. Аккумулятор рассчитан на работу на морозе.',L:2.1,cap:1,cs:1,gel:.14,hinge:1,bands:[-1.5,1.5],pat:[[-1.35,.8],[1.35,.8]],wings:1,sh:'#7fd4ff',ac:'#0d1b2e',w:'610 г',prot:'Максимальная',bat:'5 дней'},
+{id:'rally',name:'FlexPad Rally',cat:'Командные игры',price:12999,short:'Лёгкие для футбола и волейбола.',desc:'Лёгкая чашка с мягким гелем и рукав без шарниров. Не стесняет бег и прыжки, считает рывки и приземления.',L:1.7,cap:.9,cs:1,gel:.2,hinge:0,bands:[-1.1,1.1],pat:[],wings:0,sh:'#8a5cff',ac:'#ffd23f',w:'340 г',prot:'Высокая',bat:'8 дней'},
+{id:'enduro',name:'FlexPad Enduro',cat:'Велоспорт',price:18499,short:'Для крутых спусков и прыжков на байке.',desc:'Широкая чашка с крыльями, накладки на голень и усиленные шарниры. Записывает удары по трассе и перегрузки.',L:2.2,cap:1.1,cs:1.15,gel:.12,hinge:1,bands:[-1.5,1.5],pat:[[-1.55,.9],[1.55,.9]],wings:1,sh:'#ff7a1a',ac:'#1b2220',w:'600 г',prot:'Максимальная',bat:'6 дней'},
+{id:'walk',name:'FlexPad Walk',cat:'Повседневные',price:7999,short:'Лёгкая поддержка на каждый день.',desc:'Самая лёгкая модель линейки: мягкая накладка и датчик шагов. Носится под одеждой весь день.',L:1.4,cap:0,cs:1,gel:0,hinge:0,bands:[-.8,.8],pat:[[0,1.2]],wings:0,sh:'#b8c4a8',ac:'#3a4541',w:'150 г',prot:'Лёгкая',bat:'14 дней'}];
+var byId=function(i){return M.filter(function(m){return m.id===i})[0]};
+var PRE=[['#4a5651','#ff5a36'],['#f2f4f8','#1f5fff'],['#ff5a36','#0d1b2e'],['#2e3a35','#c6ff3d'],['#1f5fff','#f2f4f8'],['#8a5cff','#ffd23f']];
+
+/* 3D */
+var ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});ren.setPixelRatio(1);
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,.3,9.2);
+var root=new THREE.Group();scene.add(root);
+scene.add(new THREE.AmbientLight(0xffffff,.65));
+var key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(3,4,6);scene.add(key);
+var fillL=new THREE.PointLight(0x35ffd0,.7,14);fillL.position.set(-4,-1,3);scene.add(fillL);
+function tex(d,rx,ry){var c=document.createElement('canvas');c.width=c.height=64;d(c.getContext('2d'));var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t}
+var carbon=tex(function(g){for(var i=0;i<4;i++)for(var j=0;j<4;j++){g.fillStyle=(i+j)%2?'#f2f5f4':'#d5dcd9';g.fillRect(i*16,j*16,16,16)}},6,6);
+var knit=tex(function(g){for(var x=0;x<64;x+=4){g.fillStyle=(x/4)%2?'#c9d2ce':'#ffffff';g.fillRect(x,0,4,64)}},28,5);
+var fabric=new THREE.MeshStandardMaterial({color:0x3a4541,map:knit,roughness:.95,side:THREE.DoubleSide});
+var shellM=new THREE.MeshStandardMaterial({color:0x4a5651,map:carbon,roughness:.42,metalness:.05});
+var accM=new THREE.MeshStandardMaterial({color:0xff5a36,roughness:.55,side:THREE.DoubleSide});
+var metal=new THREE.MeshStandardMaterial({color:0xd5dbd9,metalness:.55,roughness:.35});
+var dark=new THREE.MeshStandardMaterial({color:0x1b2220,roughness:.6,metalness:.3});
+var gelM=new THREE.MeshStandardMaterial({color:0x1b2123,roughness:.9});
+var led=new THREE.MeshStandardMaterial({color:0x35ffd0,emissive:0x35ffd0,emissiveIntensity:1.4});
+var halo=null,curSoft=false;
+function add(g,m){var x=new THREE.Mesh(g,m);root.add(x);return x}
+function build(m){
+ while(root.children.length){var ob=root.children[0];root.remove(ob);ob.traverse(function(n){if(n.geometry)n.geometry.dispose()})}
+ var L=m.L,P=Math.PI,soft=!m.cap,R=function(y){var t=y/L;return .88+.09*t-.03*t*t};curSoft=soft;
+ var pts=[];for(var i=0;i<=10;i++){var y=-L+2*L*i/10;pts.push(new THREE.Vector2(R(y),y))}
+ add(new THREE.LatheGeometry(pts,32),fabric);
+ [-L,L].forEach(function(y){var c=add(new THREE.TorusGeometry(R(y)+.01,.055,8,32),accM);c.rotation.x=P/2;c.position.y=y});
+ var zp=R(-L*.5)+.05,py=-L*.5;
+ if(m.cap){var a=m.cap,g=new THREE.Group(),dm=new THREE.Mesh(new THREE.SphereGeometry(1,32,16,0,6.283,0,a),shellM);dm.rotation.x=P/2;g.add(dm);
+  [.4,.7].forEach(function(f){var t=new THREE.Mesh(new THREE.TorusGeometry(Math.sin(a*f),.025,6,32),shellM);t.position.z=Math.cos(a*f)+.015;g.add(t)});
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(Math.sin(a),.05+m.gel*.5,8,32),gelM);rim.position.z=Math.cos(a);g.add(rim);
+  g.scale.set(.75*m.cs,1.25*m.cs,1);g.position.z=.72-Math.cos(a);root.add(g);zp=1.72-Math.cos(a)+.03;py=0;
+  m.pat.forEach(function(p){var y0=p[0],h=p[1],r=R(y0)+.06;for(var k=0;k<3;k++){var sg=add(new THREE.CylinderGeometry(r,r,h/3-.05,20,1,true,-.8,1.6),shellM);sg.position.y=y0+(k-1)*h/3}
+   add(new THREE.BoxGeometry(.09,h,.05),dark).position.set(0,y0,r+.02)});
+  if(m.wings)[-1,1].forEach(function(s2){add(new THREE.CylinderGeometry(R(0)+.07,R(0)+.07,1.5*m.cs,20,1,true,s2>0?.62:-1.52,.9),shellM)})}
+ else{var rg=add(new THREE.TorusGeometry(.5,.09,10,32),dark);rg.scale.set(.85,1.2,1);rg.position.z=.86;
+  [-1,1].forEach(function(s2){var b=add(new THREE.BoxGeometry(.05,L*1.1,.035),metal);b.position.set(s2*R(0)*Math.sin(.75),0,R(0)*Math.cos(.75)+.02);b.rotation.y=s2*.75});
+  zp=R(py)+.04}
+ if(m.cap)m.bands.forEach(function(y){var r=R(y)+.1,bd=add(new THREE.CylinderGeometry(r,r,.34,32,1,true),accM);bd.position.y=y;
+  add(new THREE.BoxGeometry(.3,.4,.07),metal).position.set(0,y,r+.02);
+  var t=add(new THREE.BoxGeometry(.34,.26,.03),dark);t.position.set(r*Math.sin(.4),y,r*Math.cos(.4)+.015);t.rotation.y=.4});
+ if(m.hinge)[-1,1].forEach(function(s2){var d=add(new THREE.CylinderGeometry(.27,.27,.1,24),shellM);d.rotation.z=P/2;d.position.set(s2*(R(0)+.05),0,0);
+  var c2=add(new THREE.CylinderGeometry(.12,.12,.14,20),metal);c2.rotation.z=P/2;c2.position.set(s2*(R(0)+.09),0,0);
+  [1,-1].forEach(function(u){var y=u*L*.5,b=add(new THREE.BoxGeometry(.1,L*.95,.09),metal);b.position.set(s2*(R(y)+.06),y,0);b.rotation.z=-s2*u*.03})});
+ add(new THREE.CylinderGeometry(.2,.2,.12,24),dark).position.set(0,py,zp);root.children[root.children.length-1].rotation.x=P/2;
+ halo=add(new THREE.TorusGeometry(.2,.02,8,32),led);halo.position.set(0,py,zp+.07);
+}
+function setCol(sh,ac){shellM.color.set(hx(sh));accM.color.set(hx(ac));fabric.color.set(curSoft?hx(sh):'#2a312e')}
+function show(m,sh,ac){dirty=true;build(m);setCol(sh,ac)}
+root.rotation.set(.12,-.5,0);
+(function(){ren.setSize(300,300);cam.aspect=1;cam.updateProjectionMatrix();M.forEach(function(m){show(m,m.sh,m.ac);ren.render(scene,cam);m.img=ren.domElement.toDataURL('image/webp',.85)})})();ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
+var cv=ren.domElement,drag=false,auto=true,px=0,py=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+cv.addEventListener('pointerdown',function(e){drag=true;auto=false;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',function(e){if(!drag)return;dirty=true;root.rotation.y+=(e.clientX-px)*.012;root.rotation.x=Math.max(-.8,Math.min(.8,root.rotation.x+(e.clientY-py)*.008));px=e.clientX;py=e.clientY});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=false;setTimeout(function(){if(!drag)auto=true},2500)})});
+function fit(v){dirty=true;var W=v.clientWidth,H=v.clientHeight;ren.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()}
+function mount(){var v=$('#viewer');if(v){v.appendChild(cv);fit(v)}}
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(mount,120)});
+var vis=true,dirty=true,lastT=0;
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)dirty=true}).observe(cv);
+(function loop(t){requestAnimationFrame(loop);if(!cv.isConnected||!vis||document.hidden)return;var dt=Math.min(t-lastT,50)/16.7;lastT=t;if(!still){if(auto)root.rotation.y+=.004*dt;if(halo){halo.scale.setScalar(1+.12*Math.sin(t/260));led.emissiveIntensity=1.1+.5*Math.sin(t/260)}}else if(!dirty)return;dirty=false;ren.render(scene,cam)})(0);
+
+/* страницы */
+var qs='',tab='d',promo='',dlv='c',AV=['🦵','🏃','⛷️','🚴','🏐','🧗','🏋️','🥾','🐺','🦅','🔥','⚡'];
+var USE={'Универсальные':['Тренировки в зале и на улице','Игры с мячом и единоборства','Недельный контроль нагрузки в приложении'],'Бег':['Асфальт, трейл и стадион','Темп, шаги и ритм в реальном времени','Подсказка, когда пора сбавить'],'Горные лыжи':['Трасса, фрирайд и сноуборд','Учёт ударов и перегрузок на спуске','Работа на морозе'],'Командные игры':['Волейбол, баскетбол, футбол','Счётчик прыжков и приземлений','Мягкая посадка на жёсткие покрытия'],'Велоспорт':['Эндуро, даунхилл и байк-парк','Запись ударов по трассе','Боковая защита при падениях'],'Повседневные':['Прогулки и работа на ногах','Счётчик шагов и нагрузки','Незаметны под одеждой']};
+var W=function(h){return '<div class="w">'+h+'</div>'};
+var CATS=M.map(function(m){return m.cat}).filter(function(c,i,a){return a.indexOf(c)===i});
+function firstOf(c){return M.filter(function(m){return m.cat===c})[0]}
+function favKey(){return sess?'fp_f_'+sess:'fp_fav'}
+function loadFav(){fav=ld(favKey(),[])}
+function svFav(){sv(favKey(),fav)}
+loadFav();
+function avd(u,s){var a=(users[u.email]||{}).av||{e:'🦵',c:'#6c4bff'};
+ if(a.img&&a.img.indexOf('data:image/')===0)return '<img class="av" style="width:'+s+'px;height:'+s+'px" src="'+a.img+'" alt="">';
+ return '<span class="av" style="width:'+s+'px;height:'+s+'px;font-size:'+Math.round(s*.5)+'px;background:'+hx(a.c)+'">'+esc(a.e||'🦵')+'</span>'}
+function tbl(r){return '<div class="tw"><table>'+r.map(function(x){return '<tr><td class="mut">'+x[0]+'</td><td><b>'+x[1]+'</b></td></tr>'}).join('')+'</table></div>'}
+function card(m){return '<article class="card"><a href="#p-'+m.id+'"><img loading="lazy" decoding="async" src="'+m.img+'" alt="'+m.name+'"></a><button class="fav'+(fav.indexOf(m.id)>=0?' on':'')+'" data-act="fav" data-id="'+m.id+'" aria-label="В избранное">♥</button><div class="ci"><span class="tag">'+m.cat+'</span><a href="#p-'+m.id+'"><h3>'+m.name+'</h3></a><p class="mut">'+m.short+'</p><div class="pr"><b>'+rub(m.price)+'</b><span class="mut">защита: '+m.prot.toLowerCase()+'</span></div></div></article>'}
+function fl(){var a=M.filter(function(m){return(filt==='Все'||m.cat===filt)&&(m.name+' '+m.short+' '+m.cat).toLowerCase().indexOf(qs)>=0});if(sort==='a')a.sort(function(x,y){return x.price-y.price});if(sort==='d')a.sort(function(x,y){return y.price-x.price});return a}
+function gridUp(){var a=fl();$('#grid').innerHTML=a.map(card).join('')||'<p class="mut">Ничего не найдено.</p>';$('#cnt').textContent='Найдено моделей: '+a.length}
+function chips(){return ['Все'].concat(CATS).map(function(c){return '<button data-act="chip" data-v="'+c+'" aria-pressed="'+(c===filt)+'">'+c+'</button>'}).join('')}
+function heroChips(id){var cur=byId(id).cat;return CATS.map(function(c){return '<button data-act="hero" data-id="'+firstOf(c).id+'" aria-pressed="'+(c===cur)+'">'+c+'</button>'}).join('')}
+function heroCap(m){return '<a href="#p-'+m.id+'"><b>'+m.name+'</b></a> · '+m.cat+' · '+rub(m.price)}
+function home(){
+ var st=[['12','моделей для разных видов спорта'],['7+','дней работы без зарядки'],['IP67','защита от воды и пота'],['2 года','гарантии на все модели']];
+ var ft=[['1','Считает нагрузку','Угол сгиба, прыжки, удары и пульс собираются в понятную статистику за день и неделю.'],['2','Защищает при ударах','Чашка, гелевый амортизатор и накладки подобраны под конкретный вид спорта.'],['3','Подстраивается под вас','Любой цвет из палитры, четыре размера и 12 моделей на выбор.']];
+ return '<section class="band"><div class="w hero"><div><span class="pill">Умная защита для коленей</span><h1>Колени под контролем в любом спорте</h1><p class="lead">Выберите назначение, и наколенники изменят вид. Датчики считают нагрузку, а приложение подскажет, когда пора отдохнуть.</p><div class="chips" id="hp">'+heroChips('pro')+'</div><p id="hn">'+heroCap(byId('pro'))+'</p><div class="row2"><a class="btn l" href="#catalog">Смотреть каталог</a><a class="ghost o" href="#p-pro">Собрать свой цвет</a></div></div><div class="viewer" id="viewer"><span class="hint">Потяните, чтобы повернуть</span></div></div></section>'+
+ '<div class="w stats">'+st.map(function(s){return '<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('')+'</div>'+
+ W('<section class="sec"><h2>Подберите по виду спорта</h2><div class="tiles">'+CATS.map(function(c){var m=firstOf(c);return '<a class="tile" href="#catalog" data-act="cat" data-v="'+c+'"><img src="'+m.img+'" alt=""><b>'+c+'</b><span class="mut">'+M.filter(function(x){return x.cat===c}).length+' модели</span></a>'}).join('')+'</div></section>'+
+ '<section class="sec"><h2>Популярные модели</h2><div class="cards">'+['pro','alpine','court','enduro'].map(function(i){return card(byId(i))}).join('')+'</div></section>'+
+ '<section class="sec"><h2>Почему FlexPad</h2><div class="g3">'+ft.map(function(f){return '<div class="fc"><i>'+f[0]+'</i><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join('')+'</div></section>')+
+ '<section class="band"><div class="w" style="padding-top:44px;padding-bottom:44px"><h2>Не знаете, какую модель выбрать?</h2><p class="lead" style="margin-top:0">Откройте каталог, отфильтруйте по виду спорта и сравните модели в 3D.</p><a class="btn l" href="#catalog">Открыть каталог</a></div></section>'}
+function catalog(){return W('<section class="sec"><h2>Каталог</h2><div class="tb"><div class="chips" id="chips">'+chips()+'</div><select id="sort" aria-label="Сортировка"><option value="">Сначала популярные</option><option value="a"'+(sort==='a'?' selected':'')+'>Сначала дешевле</option><option value="d"'+(sort==='d'?' selected':'')+'>Сначала дороже</option></select></div><input type="search" id="qs" placeholder="Поиск по названию" value="'+esc(qs)+'" aria-label="Поиск" style="margin-bottom:10px"><p class="mut" id="cnt" style="margin-bottom:16px">Найдено моделей: '+fl().length+'</p><div class="cards" id="grid">'+fl().map(card).join('')+'</div></section>')}
+function tabc(m,t){
+ if(t==='s')return tbl([['Назначение',m.cat],['Вес пары',m.w],['Уровень защиты',m.prot],['Батарея',m.bat],['Датчики','гироскоп, акселерометр, пульс'],['Связь','Bluetooth 5.3'],['Влагозащита','IP67'],['Зарядка','USB-C, около 90 минут'],['Приложение','iOS и Android'],['Гарантия','2 года']]);
+ if(t==='z')return '<p class="mut" style="margin-bottom:12px">Согните ногу под прямым углом и измерьте обхват колена через центр коленной чашечки.</p>'+tbl([['S','33–36 см'],['M','36–39 см'],['L','39–42 см'],['XL','42–46 см']]);
+ if(t==='g')return '<ul class="k"><li>Курьером по России: 490 ₽, бесплатно от 15 000 ₽, обычно 2–7 дней</li><li>Самовывоз из пункта выдачи: бесплатно</li><li>14 дней на возврат, если наколенники не использовались</li><li>Гарантия 2 года на все модели</li></ul>';
+ return '<p>'+m.desc+'</p><ul class="k">'+USE[m.cat].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+function product(m){
+ var pre=PRE.map(function(p){return '<button class="pre" data-act="pre" data-sh="'+p[0]+'" data-ac="'+p[1]+'" style="background:linear-gradient(135deg,'+p[0]+' 50%,'+p[1]+' 50%)" aria-label="Готовое сочетание"></button>'}).join('');
+ var tb=[['d','Описание'],['s','Характеристики'],['z','Размеры'],['g','Доставка и возврат']].map(function(x){return '<button data-act="tab" data-t="'+x[0]+'" aria-pressed="'+(x[0]===tab)+'">'+x[1]+'</button>'}).join('');
+ var sim=M.filter(function(x){return x.id!==m.id}).sort(function(a,b){return (b.cat===m.cat)-(a.cat===m.cat)}).slice(0,4);
+ return W('<a class="back" href="#catalog">← Каталог</a><div class="pv"><div class="viewer" id="viewer"><span class="hint">Потяните, чтобы повернуть</span></div><div><span class="tag">'+m.cat+'</span><h1 style="font-size:clamp(26px,4vw,40px)">'+m.name+'</h1><p class="mut" style="margin-top:8px">'+m.short+'</p><p class="price">'+rub(m.price)+'</p>'+
+ '<p class="lab">Назначение</p><div class="chips">'+CATS.map(function(c){return '<button data-act="purp" data-id="'+firstOf(c).id+'" aria-pressed="'+(c===m.cat)+'">'+c+'</button>'}).join('')+'</div><p class="lab">Модель</p><div class="chips">'+M.filter(function(x){return x.cat===m.cat}).map(function(x){return '<button data-act="purp" data-id="'+x.id+'" aria-pressed="'+(x.id===m.id)+'">'+x.name.replace('FlexPad ','')+'</button>'}).join('')+'</div>'+
+ '<p class="lab">Цвет корпуса</p><div class="pal"><input type="color" id="cs" value="'+sel.sh+'" aria-label="Цвет корпуса"><span class="mut">любой цвет из палитры</span></div><p class="lab">Цвет ремней</p><div class="pal"><input type="color" id="ca" value="'+sel.ac+'" aria-label="Цвет ремней"></div><p class="lab">Готовые сочетания</p><div class="pal">'+pre+'</div>'+
+ '<p class="lab">Размер</p><div class="sz" id="sz">'+['S','M','L','XL'].map(function(s){return '<button data-act="size" data-s="'+s+'" aria-pressed="'+(s===sel.size)+'">'+s+'</button>'}).join('')+'</div>'+
+ '<div class="row2" style="margin-top:22px"><button class="btn" data-act="add" data-id="'+m.id+'" style="flex:1">В корзину</button><button class="ghost fav'+(fav.indexOf(m.id)>=0?' on':'')+'" data-act="fav" data-id="'+m.id+'" style="position:static;width:auto;height:auto;border-radius:12px;padding:12px 18px;font-size:15px">♥ В избранное</button></div></div></div>'+
+ '<div class="chips tabs" id="tabs">'+tb+'</div><div id="tabc">'+tabc(m,tab)+'</div><section class="sec"><h2>Другие модели</h2><div class="cards">'+sim.map(card).join('')+'</div></section>')}
+function total(){return cart.reduce(function(a,c){return a+byId(c.id).price*c.q},0)}
+function calc(){var s=total(),d=promo==='FLEX10'?Math.round(s*.1):0,sh=dlv==='p'||s-d>=15000?0:490;return{s:s,d:d,sh:sh,t:s-d+sh}}
+function sumH(){var c=calc();return '<div class="sr"><span>Товары</span><span>'+rub(c.s)+'</span></div>'+(c.d?'<div class="sr"><span>Скидка FLEX10</span><span>−'+rub(c.d)+'</span></div>':'')+'<div class="sr"><span>Доставка</span><span>'+(c.sh?rub(c.sh):'бесплатно')+'</span></div><div class="tot"><span>Итого</span><span>'+rub(c.t)+'</span></div>'}
+function cartView(){
+ if(!cart.length)return W('<section class="sec"><h2>Корзина</h2><p class="mut" style="margin-bottom:16px">Корзина пуста.</p><a class="btn" href="#catalog">Перейти в каталог</a></section>');
+ var u=user(),rows=cart.map(function(c,i){var m=byId(c.id);return '<div class="crow"><img src="'+m.img+'" alt=""><div class="ci2"><b>'+m.name+'</b><span class="mut">Размер '+c.size+'</span><span class="dots"><i style="background:'+hx(c.sh)+'"></i><i style="background:'+hx(c.ac)+'"></i></span></div><div class="q"><button data-act="q" data-i="'+i+'" data-d="-1" aria-label="Меньше">−</button><b>'+c.q+'</b><button data-act="q" data-i="'+i+'" data-d="1" aria-label="Больше">+</button></div><b class="lp">'+rub(m.price*c.q)+'</b><button class="x" data-act="del" data-i="'+i+'" aria-label="Удалить">✕</button></div>'}).join('');
+ return W('<section class="sec"><h2>Корзина</h2><div class="cg"><div>'+rows+'</div><form class="box" id="order"><label>Доставка<select id="dl" style="width:100%"><option value="c"'+(dlv==='c'?' selected':'')+'>Курьером (490 ₽, от 15 000 ₽ бесплатно)</option><option value="p"'+(dlv==='p'?' selected':'')+'>Самовывоз (бесплатно)</option></select></label><div class="row2" style="flex-wrap:nowrap"><input type="text" id="pc" placeholder="Промокод" value="'+esc(promo)+'" aria-label="Промокод"><button type="button" class="ghost" data-act="promo">Применить</button></div><p class="mut" style="font-size:13px">Попробуйте промокод FLEX10: скидка 10%.</p><div id="sum" style="display:grid;gap:8px">'+sumH()+'</div>'+
+ (u?'<label>Имя<input type="text" name="n" required value="'+esc(u.name)+'"></label><label>Телефон<input type="tel" name="t" required placeholder="+7"></label><label>Адрес или пункт выдачи<input type="text" name="a" required placeholder="Город, улица, дом"></label><button class="btn w">Оформить заказ</button><p class="mut" style="font-size:13px">Оплата пока не подключена: заказ сохранится в профиле.</p>':'<p class="mut">Чтобы оформить заказ, войдите в профиль.</p><a class="btn w" href="#profile">Войти или зарегистрироваться</a>')+'</form></div></section>')}
+function tech(){
+ var sn=[['Гироскоп','6 осей, считает угол сгиба и скорость движения'],['Акселерометр','Ловит прыжки, приземления и удары'],['Пульсометр','Показывает пульс по месту датчика на колене'],['Bluetooth 5.3','Стабильная связь с приложением на iOS и Android'],['Память','Хранит до 30 дней тренировок без телефона'],['Защита IP67','Не боится дождя, снега и пота']];
+ var st=[['1','Наденьте','Рукав сидит плотно, чашка закрывает коленную чашечку. Датчик включается при первом движении.'],['2','Тренируйтесь','Наколенники записывают угол сгиба, силу ударов и число приседаний, прыжков и подъёмов.'],['3','Смотрите итоги','Данные приходят по Bluetooth. В приложении видно нагрузку за день и неделю и напоминание об отдыхе.']];
+ var cm=[['Защита от ударов','Да','Да'],['Угол сгиба и счёт прыжков','Да','Нет'],['Приложение и история нагрузки','Да','Нет'],['Напоминание об отдыхе','Да','Нет'],['Нужна зарядка','Раз в неделю','Нет']];
+ var fq=[['Нужен ли телефон для работы?','Наколенники записывают движения сами. Телефон нужен, чтобы смотреть историю и настраивать напоминания.'],['Можно ли носить их под одеждой?','Да, рукав тонкий и помещается под спортивные штаны и лыжный костюм.'],['Как их стирать?','Ручная стирка в холодной воде. Стиральная машина не подходит.'],['Продаются ли они по одному?','Нет, цена указана за пару.'],['Чем отличаются модели?','Размером чашки, длиной рукава, накладками и весом. Выберите назначение в каталоге, и вид модели изменится.'],['Это медицинское изделие?','Нет. FlexPad — спортивный аксессуар для защиты и учёта нагрузки. При боли в колене обратитесь к врачу.']];
+ return '<section class="band"><div class="w sm" style="padding-top:44px;padding-bottom:44px"><h1>Технологии FlexPad</h1><p class="lead">Что умеют наколенники и как работает система.</p></div></section>'+W('<section class="sec"><h2>Как это работает</h2><div class="g3">'+st.map(function(f){return '<div class="fc"><i>'+f[0]+'</i><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join('')+'</div></section><section class="sec"><h2>Датчики и связь</h2><div class="g3">'+sn.map(function(f){return '<div class="fc"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>'}).join('')+'</div></section><section class="sec"><h2>FlexPad и обычные наколенники</h2><div class="tw"><table><tr><th></th><th>FlexPad</th><th>Обычные</th></tr>'+cm.map(function(r){return '<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td><td>'+r[2]+'</td></tr>'}).join('')+'</table></div></section><section class="sec"><h2>Частые вопросы</h2>'+fq.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('')+'</section>')}
+function info(){
+ var d=[['Курьером','490 ₽, бесплатно от 15 000 ₽. Обычно 2–7 дней в зависимости от города.'],['Самовывоз','Из пункта выдачи, бесплатно. Адрес покажем при оформлении заказа.'],['Возврат 14 дней','Не подошёл размер? Обменяем или вернём деньги, если наколенники не использовались.'],['Гарантия 2 года','Бесплатный ремонт или замена при заводском браке.'],['Оплата','Картой и через СБП. Сейчас оплата не подключена, это демо-витрина.'],['Контакты','hello@flexpad.example, ежедневно с 9:00 до 20:00.']];
+ return '<section class="band"><div class="w sm" style="padding-top:44px;padding-bottom:44px"><h1>Доставка и возврат</h1><p class="lead">Как получить заказ и что делать, если что-то не подошло.</p></div></section>'+W('<section class="sec"><div class="g3">'+d.map(function(f){return '<div class="fc"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>'}).join('')+'</div></section><section class="sec"><h2>Как выбрать размер</h2>'+tbl([['S','33–36 см'],['M','36–39 см'],['L','39–42 см'],['XL','42–46 см']])+'<p class="mut" style="margin-top:10px">Обхват колена при согнутой под прямым углом ноге, через центр коленной чашечки.</p></section>')}
+function profile(){
+ var u=user();
+ if(!u)return W('<section class="sec" style="max-width:460px"><h2>Профиль</h2><form class="box" id="auth"><div class="chips"><button type="button" data-act="mode" data-v="in" aria-pressed="'+(mode==='in')+'">Вход</button><button type="button" data-act="mode" data-v="up" aria-pressed="'+(mode==='up')+'">Регистрация</button></div>'+(mode==='up'?'<label>Имя<input type="text" name="nm" required autocomplete="name"></label>':'')+'<label>E-mail<input type="email" name="em" required autocomplete="email"></label><label>Пароль (от 6 символов)<input type="password" name="pw" required minlength="6" autocomplete="'+(mode==='up'?'new-password':'current-password')+'"></label><p class="err" id="err"></p><button class="btn w">'+(mode==='up'?'Создать профиль':'Войти')+'</button><p class="mut" style="font-size:13px">В профиле: избранные модели, выбор аватарки, история заказов.</p></form></section>');
+ var os=ld('fp_o_'+u.email,[]),fv=M.filter(function(m){return fav.indexOf(m.id)>=0}),a=users[u.email].av||{e:'🦵',c:'#6c4bff'},n=cart.reduce(function(s,c){return s+c.q},0);
+ return '<section class="band"><div class="w sm"><div class="pf"><div class="avw">'+avd(u,96)+'</div><div><h1 style="font-size:clamp(24px,4vw,38px)">'+esc(u.name)+'</h1><p>'+esc(u.email)+'</p>'+(isOw(u.email)&&users[u.email].own?'<div class="own" title="Единственный владелец"><i>✓</i>Владелец</div>':'')+'<div class="st2"><span><b>'+fv.length+'</b>в избранном</span><span><b>'+os.length+'</b>заказов</span><span><b>'+n+'</b>в корзине</span></div></div></div></div></section>'+
+ W('<section class="sec"><h2>Избранное</h2>'+(fv.length?'<div class="cards">'+fv.map(card).join('')+'</div>':'<div class="empty"><p>Здесь появятся модели, у которых вы нажали ♥.</p><a class="btn" href="#catalog">Выбрать в каталоге</a></div>')+'</section>'+
+ '<section class="sec"><h2>Аватарка</h2><div class="eg">'+AV.map(function(e){return '<button class="eb" data-act="avm" data-e="'+e+'" aria-label="Значок '+e+'">'+e+'</button>'}).join('')+'</div><div class="row2"><label style="display:flex;align-items:center;gap:10px">Фон<input type="color" id="avc" value="'+hx(a.c||'#6c4bff')+'"></label><label class="ghost" style="cursor:pointer">Загрузить фото<input type="file" id="avf" accept="image/*" hidden></label><button class="ghost" data-act="avx">Сбросить на значок</button></div></section>'+
+ '<section class="sec"><h2>Мои заказы</h2>'+(os.length?'<ol class="o">'+os.map(function(o){return '<li><b>№'+o.id+'</b> от '+new Date(o.d).toLocaleDateString('ru-RU')+' · '+o.st+'<br><span class="mut">'+o.items.map(esc).join('; ')+'</span><br><b>'+rub(o.total)+'</b></li>'}).join('')+'</ol>':'<p class="mut">Заказов пока нет.</p>')+'</section>'+
+ '<section class="sec"><h2>Настройки</h2><form class="row2" id="pf"><input type="text" name="nm" value="'+esc(u.name)+'" required style="max-width:260px" aria-label="Имя"><button class="ghost">Сохранить имя</button>'+(isOw(u.email)?'<button type="button" class="ghost" data-act="own">'+(users[u.email].own?'Снять галочку «Владелец»':'Поставить галочку «Владелец»')+'</button>':'')+'<button type="button" class="ghost" data-act="out">Выйти</button></form></section>')}
+function upNav(){var u=user();$('#prof').innerHTML=u?avd(u,26)+esc(u.name):'Войти';$('#cartN').textContent=cart.reduce(function(a,c){return a+c.q},0)}
+function route(){
+ var h=location.hash.slice(1)||'home',v,m,r=h;
+ if(h.indexOf('p-')===0&&(m=byId(h.slice(2)))){if(sel.id!==m.id)sel={id:m.id,sh:m.sh,ac:m.ac,size:'M'};if(!keep)tab='d';v=product(m);r='catalog'}
+ else if(h==='cart')v=cartView();else if(h==='profile')v=profile();else if(h==='catalog')v=catalog();else if(h==='tech')v=tech();else if(h==='info')v=info();
+ else{h=r='home';v=home()}
+ app.innerHTML=v;
+ document.querySelectorAll('header a.n').forEach(function(a){a.classList.toggle('on',a.dataset.r===r)});
+ if(m)show(m,sel.sh,sel.ac);else if(h==='home')show(byId('pro'),'#4a5651','#ff5a36');
+ mount();upNav();if(keep)keep=false;else window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+function again(){keep=true;route()}
+app.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,d=t.dataset;
+ if(a==='fav'){var i=fav.indexOf(d.id);if(i<0)fav.push(d.id);else fav.splice(i,1);svFav();if(location.hash==='#profile')again();else document.querySelectorAll('[data-act=fav][data-id='+d.id+']').forEach(function(b){b.classList.toggle('on',fav.indexOf(d.id)>=0)})}
+ else if(a==='chip'){filt=d.v;$('#chips').innerHTML=chips();gridUp()}
+ else if(a==='cat'){filt=d.v}
+ else if(a==='pre'){sel.sh=d.sh;sel.ac=d.ac;$('#cs').value=sel.sh;$('#ca').value=sel.ac;setCol(sel.sh,sel.ac)}
+ else if(a==='size'){sel.size=d.s;document.querySelectorAll('#sz button').forEach(function(b){b.setAttribute('aria-pressed',b===t)})}
+ else if(a==='tab'){tab=d.t;document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-pressed',b===t)});$('#tabc').innerHTML=tabc(byId(sel.id),tab)}
+ else if(a==='add'){var k=cart.filter(function(c){return c.id===d.id&&c.size===sel.size&&c.sh===sel.sh&&c.ac===sel.ac})[0];if(k)k.q++;else cart.push({id:d.id,size:sel.size,sh:sel.sh,ac:sel.ac,q:1});sv('fp_cart',cart);upNav();say('Добавлено в корзину: '+byId(d.id).name+', '+sel.size)}
+ else if(a==='q'){var c=cart[+d.i];c.q+=+d.d;if(c.q<1)cart.splice(+d.i,1);sv('fp_cart',cart);again()}
+ else if(a==='del'){cart.splice(+d.i,1);sv('fp_cart',cart);again()}
+ else if(a==='promo'){var pv=$('#pc').value.trim().toUpperCase();if(pv==='FLEX10'){promo=pv;say('Промокод применён: скидка 10%')}else{promo='';say('Такого промокода нет')}$('#sum').innerHTML=sumH()}
+ else if(a==='mode'){mode=d.v;again()}
+ else if(a==='own'){if(isOw(sess)){users[sess].own=!users[sess].own;sv('fp_users',users);say(users[sess].own?'Галочка поставлена':'Галочка снята');again()}}
+ else if(a==='out'){sess=null;sv('fp_s',null);loadFav();route()}
+ else if(a==='avm'){var o=users[sess].av||{};users[sess].av={e:d.e,c:o.c||'#6c4bff'};sv('fp_users',users);again()}
+ else if(a==='avx'){var o2=users[sess].av||{};users[sess].av={e:'🦵',c:o2.c||'#6c4bff'};sv('fp_users',users);again()}
+ else if(a==='purp'){if(location.hash!=='#p-'+d.id){sel.id=d.id;keep=true;location.hash='p-'+d.id}}
+ else if(a==='hero'){var hm=byId(d.id);show(hm,hm.sh,hm.ac);document.querySelectorAll('#hp button').forEach(function(b){b.setAttribute('aria-pressed',b===t)});$('#hn').innerHTML=heroCap(hm)}});
+app.addEventListener('input',function(e){var i=e.target.id;
+ if(i==='cs'){sel.sh=e.target.value;setCol(sel.sh,sel.ac)}else if(i==='ca'){sel.ac=e.target.value;setCol(sel.sh,sel.ac)}
+ else if(i==='qs'){qs=e.target.value.trim().toLowerCase();gridUp()}
+ else if(i==='avc'){var o=users[sess].av||{e:'🦵'};users[sess].av={e:o.e||'🦵',c:e.target.value};sv('fp_users',users);$('.avw').innerHTML=avd(user(),96);upNav()}});
+app.addEventListener('change',function(e){var i=e.target.id;
+ if(i==='sort'){sort=e.target.value;gridUp()}
+ else if(i==='dl'){dlv=e.target.value;$('#sum').innerHTML=sumH()}
+ else if(i==='avf'){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=128;var s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);users[sess].av={img:c.toDataURL('image/jpeg',.8)};sv('fp_users',users);say('Фото обновлено');again()};im.src=r.result};r.readAsDataURL(f)}});
+async function hsh(p){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fp:'+p));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){return btoa(unescape(encodeURIComponent(p)))}}
+app.addEventListener('submit',async function(e){e.preventDefault();var f=e.target,er=$('#err');
+ if(f.id==='auth'){var em=f.em.value.trim().toLowerCase(),h=await hsh(f.pw.value);
+  if(mode==='up'){if(users[em]){er.textContent='Этот e-mail уже зарегистрирован. Перейдите на вкладку «Вход».';return}users[em]={name:f.nm.value.trim()||'Покупатель',h:h,av:{e:'🦵',c:'#6c4bff'}};sv('fp_users',users)}
+  else if(!users[em]||users[em].h!==h){er.textContent='Неверный e-mail или пароль.';return}
+  var g=ld('fp_fav',[]);sess=em;sv('fp_s',em);loadFav();g.forEach(function(id){if(fav.indexOf(id)<0)fav.push(id)});svFav();say('Добро пожаловать, '+users[em].name);route()}
+ else if(f.id==='pf'){users[sess].name=f.nm.value.trim()||users[sess].name;sv('fp_users',users);say('Имя сохранено');again()}
+ else if(f.id==='order'){var c=calc(),os=ld('fp_o_'+sess,[]);os.unshift({id:String(Date.now()).slice(-6),d:new Date().toISOString(),items:cart.map(function(x){return byId(x.id).name+', '+x.size+' ×'+x.q}),total:c.t,st:'Принят'});sv('fp_o_'+sess,os);cart=[];sv('fp_cart',cart);promo='';say('Заказ оформлен');location.hash='profile'}});
+route();
+})();
+</script>
+</body>
+</html>
